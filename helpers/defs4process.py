@@ -148,7 +148,7 @@ def setup_params(env_path=None):
         "SHOW_FIGURE": "false",
 
         # --- Algorithmic Scheme Preset ---
-        "ALGORITHM_SCHEME": "HALIBUT",              # Options: HALIBUT | CONVENTIONAL_GAUSS | CUSTOM
+        "ALGORITHM_SCHEME": "HALIBUT",              # Options: HALIBUT | GAUS50 | CUSTOM
 
         "MULTIFILTER_TYPE": "butterworth",
         "BANDWIDTH_ALPHA": 50.0,
@@ -217,7 +217,7 @@ def setup_params(env_path=None):
         cfg["bandwidth_alpha"] = 50.0  # Safe fallback value
         cfg["anchor_harmonisation"] = True
         cfg["crossvalidation"] = True
-    elif algorithm_scheme == "CONVENTIONAL_GAUSS":
+    elif algorithm_scheme == "GAUS50":
         cfg["multifilter_type"] = "gaussian"
         cfg["bandwidth_alpha"] = 50.0
         cfg["bandwidth_octave"] = 4    # Safe fallback value
