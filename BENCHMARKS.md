@@ -34,7 +34,7 @@
 
 The figures below are trimmed plots with reference picks overlaid. 
 
-### QC1 — Rayleigh Group & Phase — `HALIBUT` — Good Agreement
+### QC1 — Rayleigh Group & Phase — `HALIBUT` vs. Published Results — Good Agreement
 <table>
   <tr>
     <td align="center" width="33%">
@@ -52,7 +52,7 @@ The figures below are trimmed plots with reference picks overlaid.
   </tr>
 </table>
 
-### QC2 — Rayleigh Group & Phase — `GAUS50` — Pick Loss
+### QC2 — Rayleigh Group & Phase — `GAUS50` vs. Published Results — Pick Loss
 <table>
   <tr>
     <td align="center" width="33%">
@@ -70,7 +70,7 @@ The figures below are trimmed plots with reference picks overlaid.
   </tr>
 </table>
 
-### QC3 — Rayleigh Group — `HALIBUT` — Good Agreement
+### QC3 — Rayleigh Group — `HALIBUT` vs. Published Results — Good Agreement
 <table>
   <tr>
     <td align="center" width="33%">
