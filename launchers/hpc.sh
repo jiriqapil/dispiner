@@ -114,11 +114,17 @@ export INPUT_DIR="\$SCRATCHDIR/input"
 export STATIONS_PATH="\$SCRATCHDIR/input/stations.csv"
 export MSEED_PATH="\$SCRATCHDIR/input/MSEED"
 
-singularity exec --pwd /app --writable-tmpfs \\
-  -B "\$SCRATCHDIR":/app \\
-  "${SIF_IMAGE}" python3 -B -m dispiner 2>&1 \\
-  | grep --line-buffered "^\[TASK_RESULT\]" \\
-  | sed -u 's/\[TASK_RESULT\] //'
+if [[ "\${DEBUG}" == "true" ]]; then
+    singularity exec --pwd /app --writable-tmpfs \\
+      -B "\$SCRATCHDIR":/app \\
+      "${SIF_IMAGE}" python3 -B -m dispiner 2>&1
+else
+    singularity exec --pwd /app --writable-tmpfs \\
+      -B "\$SCRATCHDIR":/app \\
+      "${SIF_IMAGE}" python3 -B -m dispiner 2>&1 \\
+      | grep --line-buffered "^\[TASK_RESULT\]" \\
+      | sed -u 's/\[TASK_RESULT\] //'
+fi
 EOF
 )
             else
@@ -131,9 +137,13 @@ export INPUT_DIR="\$SCRATCHDIR/input"
 export STATIONS_PATH="\$SCRATCHDIR/input/stations.csv"
 export MSEED_PATH="\$SCRATCHDIR/input/MSEED"
 
-"${ACTIVE_PYTHON}" -B -m dispiner 2>&1 \\
-  | grep --line-buffered "^\[TASK_RESULT\]" \\
-  | sed -u 's/\[TASK_RESULT\] //'
+if [[ "\${DEBUG}" == "true" ]]; then
+    "${ACTIVE_PYTHON}" -B -m dispiner 2>&1
+else
+    "${ACTIVE_PYTHON}" -B -m dispiner 2>&1 \\
+      | grep --line-buffered "^\[TASK_RESULT\]" \\
+      | sed -u 's/\[TASK_RESULT\] //'
+fi
 EOF
 )
             fi

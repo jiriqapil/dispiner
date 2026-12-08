@@ -359,7 +359,7 @@ Runtime parameters are managed in `config.env` or passed directly to `setup_para
 
   * Three-component multi-branch cross-validation enabled.
 
-* **`CONVENTIONAL_GAUS` (Benchmark Mode):**
+* **`GAUS50` (Benchmark Mode):**
 
   * Independent component processing with andchor trend harmonisation disabled.
  

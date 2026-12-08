@@ -40,13 +40,17 @@ if [ -d "${ROOT_DIR}/batch_execution" ]; then
             mkdir -p "${LOG_DIR}"
 
             cd "$batch_dir"
-            
-            # Capture tagged task lines into clean CSV batch log
-            python3 -B -m dispiner 2>&1 \
-                | grep "^\[TASK_RESULT\]" \
-                | sed 's/\[TASK_RESULT\] //' \
-                > "${LOG_DIR}/task_execution_${TIMESTAMP}.log"
-                
+
+            if [[ "${DEBUG}" == "true" ]]; then
+                python3 -B -m dispiner 2>&1 | tee "${LOG_DIR}/task_execution_${TIMESTAMP}.log"
+            else
+                # Capture tagged task lines into clean CSV batch log
+                python3 -B -m dispiner 2>&1 \
+                    | grep "^\[TASK_RESULT\]" \
+                    | sed 's/\[TASK_RESULT\] //' \
+                    > "${LOG_DIR}/task_execution_${TIMESTAMP}.log"
+            fi
+
             cd "${ROOT_DIR}"
 
             BATCH_DEST="${BASE_OUTPUT_REAL}/${BATCH_NAME}"

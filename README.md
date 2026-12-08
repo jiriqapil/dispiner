@@ -66,7 +66,7 @@ A primary operational advantage of ***dispiner*** is its integrated batching mod
   * Fractional-octave Butterworth filter bank for scale-invariant group velocity extraction.
   * Group-velocity guided Bessel zero-crossing selection for phase velocities.
   * Automated three-component multi-branch cross-validation.
-* **`CONVENTIONAL_GAUS` (Benchmark Mode):**
+* **`GAUS50` (Benchmark Mode):**
   * Single-trace Multiple Filter Analysis without wavefield harmonization.
   * Constant Gaussian filter parameter (alpha = 50) following Dziewonski et al. (1969).
   * Independent component processing with standard multi-branch cross-validation.

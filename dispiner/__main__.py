@@ -39,6 +39,7 @@ write_config_log(show_env, show_params, P)
 # =====================================================================
 # Extract Configurations and Paths from Parameters (cfg / P)
 # =====================================================================
+debug = cfg.get("debug", False)
 inp_dir = cfg["input_dir"]
 out_dir = cfg["output_dir"]
 etopo_nc = cfg["etopo_nc"]
@@ -550,7 +551,7 @@ with open(cfg["task_list"], 'r') as f:
          tag="0C"   
      #tag=str(dispersions['crossvalidation_tag'][0].upper())
       
-     output_png = f"{cfg['output_dir']}/PNG/{outpair}_{image_quality[:4]}.png"      
+     output_png = f"{cfg['output_dir']}/PNG/{outpair}.png"      
      imgout.save(output_png, optimize=True)
 
 # Clean up buffer & image RAM
@@ -570,8 +571,11 @@ with open(cfg["task_list"], 'r') as f:
 
      print('[TASK_RESULT] ' + str(task_id)+','+outpair+',Dataset_'+str(tag))
 
-   except Exception:
-     print('[TASK_RESULT] ' + str(task_id)+','+outpair+',Error')
+   except Exception as exc:
+     if debug:
+        print(f"[ERROR] task_id={task_id}, outpair={outpair}: {exc}", flush=True)
+        traceback.print_exc()
+     print('[TASK_RESULT] ' + str(task_id) + ',' + outpair + ',Error', flush=True)
      continue
 # Unpack aggregated dictionaries after the loop completes
 dispersions_3C = tag_dicts["3C"]

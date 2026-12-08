@@ -1190,7 +1190,7 @@ def plot_pillow_wrapup(fig, cfg, image_quality="Preview"):
 
 # Format header stamp
     if pkg_tag:
-        stamp_str = f"{pkg_name}/v{pkg_tag} [{scheme}]"
+        stamp_str = f"{pkg_name}:v{pkg_tag} [{scheme}]"
     else:
         stamp_str = f"{pkg_name} [{scheme}]"
 

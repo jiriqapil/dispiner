@@ -126,17 +126,20 @@ def setup_params(env_path=None):
         "PACKAGE_TAG": detected_ver if detected_ver else "",
         "SUBMIT_MODE": "pcmono",
         "PC_EXECUTION": "active",                   # Internal execution style (active vs detached)
+        "DEBUG": "false",
         "INPUT_DIR": base_input_dir,
         "TASK_LIST": selected_task_list,
         "OUTPUT_DIR": tmp_output_dir,
         "OUTPUT_DIR_REAL": real_output_dir,
         "STATIONS_PATH": f"{base_input_dir}/META/stations.csv",
         "MSEED_PATH": f"{base_input_dir}/MSEED",
-        "ETOPO_NC": f"{base_input_dir}/META/ETOPO/ETOPO1_Ice_g_gmt4_cropEU.nc",
-        "QGIS_DIR": f"{base_input_dir}/META/QGIS",
+        "ETOPO_NC": f"None",
+        "QGIS_DIR": f"None",
+#        "ETOPO_NC": f"{base_input_dir}/META/ETOPO/ETOPO1_Ice_g_gmt4_cropEU.nc",
+#        "QGIS_DIR": f"{base_input_dir}/META/QGIS",
 
         "CPUS_PC": "1",
-        "NTASKS_IN_BATCH": "2",
+        "NTASKS_IN_BATCH": "50",
         "CPUS_HPC": "1",
         "MEMORY": "16gb",
         "WALLTIME": "01:00:00",
@@ -185,6 +188,8 @@ def setup_params(env_path=None):
 
     cfg["submit_mode"] = os.getenv("SUBMIT_MODE", defaults["SUBMIT_MODE"])
     cfg["pc_execution"] = os.getenv("PC_EXECUTION", defaults["PC_EXECUTION"])
+    cfg["debug"] = os.getenv("DEBUG", defaults["DEBUG"]).strip().lower() in ("1", "true", "yes", "on")
+
     cfg["input_dir"] = os.getenv("INPUT_DIR", defaults["INPUT_DIR"])
     cfg["task_list"] = selected_task_list
     cfg["output_dir"] = defaults["OUTPUT_DIR"]
@@ -230,140 +235,6 @@ def setup_params(env_path=None):
         cfg["anchor_harmonisation"] = os.getenv("ANCHOR_HARMONISATION", defaults["ANCHOR_HARMONISATION"]).lower() == "true"
         cfg["crossvalidation"] = os.getenv("CROSSVALIDATION", defaults["CROSSVALIDATION"]).lower() == "true"
 
-    cfg["maxlag"] = int(os.getenv("MAXLAG", defaults["MAXLAG"]))
-    cfg["snrcut"] = float(os.getenv("SNRCUT", defaults["SNRCUT"]))
-    cfg["harmo_coeft"] = float(os.getenv("HARMO_COEFT", defaults["HARMO_COEFT"]))
-    cfg["harmo_snrcut"] = float(os.getenv("HARMO_SNRCUT", defaults["HARMO_SNRCUT"]))
-    cfg["harmo_maxdiffzr"] = float(os.getenv("HARMO_MAXDIFFZR", defaults["HARMO_MAXDIFFZR"]))
-
-    harmo_range_raw = os.getenv("HARMO_RANGE_COEFT", defaults["HARMO_RANGE_COEFT"])
-    cfg["harmo_range_coeft"] = [float(x.strip()) for x in harmo_range_raw.split(",")]
-
-    cfg["vmin_pick"] = float(os.getenv("VMIN_PICK", defaults["VMIN_PICK"]))
-    cfg["vmax_pick"] = float(os.getenv("VMAX_PICK", defaults["VMAX_PICK"]))
-    cfg["vmin_grid"] = float(os.getenv("VMIN_GRID", defaults["VMIN_GRID"]))
-    cfg["vmax_grid"] = float(os.getenv("VMAX_GRID", defaults["VMAX_GRID"]))
-    cfg["vmin_tap"] = float(os.getenv("VMIN_TAP", defaults["VMIN_TAP"]))
-    cfg["vmax_tap"] = float(os.getenv("VMAX_TAP", defaults["VMAX_TAP"]))
-
-    return cfg
-
-def setup_params_obs(env_path=None):
-    batch_dir = Path.cwd().resolve()
-    
-    if BAKED_BATCH is not None:
-        project_dir = batch_dir.parent.parent
-    else:
-        project_dir = batch_dir
-
-    raw_input = os.getenv("INPUT_DIR", "./demo/input")
-    raw_output = os.getenv("OUTPUT_DIR", "./demo/output")
-
-    input_path = Path(raw_input)
-    base_input_dir = str((project_dir / input_path).resolve()) if not input_path.is_absolute() else str(input_path.resolve())
-
-    out_path = Path(raw_output)
-    base_output_dir = (project_dir / out_path).resolve() if not out_path.is_absolute() else out_path.resolve()
-
-    if BAKED_BATCH is not None:
-        tmp_output_dir = str(batch_dir / "tmp_output")
-        real_output_dir = str(base_output_dir / f"batch_{int(BAKED_BATCH):03d}")
-    else:
-        tmp_output_dir = str(base_output_dir)
-        real_output_dir = str(base_output_dir)
-
-    os.makedirs(tmp_output_dir, exist_ok=True)
-
-    local_manifest = batch_dir / "batch_manifest.txt"
-    if local_manifest.exists():
-        selected_task_list = str(local_manifest)
-    else:
-        selected_task_list = os.getenv("TASK_LIST", f"{base_input_dir}/task_list_demo.csv")
-
-    defaults = {
-        "PACKAGE_NAME": "dispiner",
-        "PACKAGE_TAG": "",
-        "SUBMIT_MODE": "pcmono",
-        "PC_EXECUTION": "active",                   # Internal execution style (active vs detached)
-        "INPUT_DIR": base_input_dir,
-        "TASK_LIST": selected_task_list,
-        "OUTPUT_DIR": tmp_output_dir,
-        "OUTPUT_DIR_REAL": real_output_dir,
-        "STATIONS_PATH": f"{base_input_dir}/META/stations.csv",
-        "MSEED_PATH": f"{base_input_dir}/MSEED",
-        "ETOPO_NC": f"{base_input_dir}/META/ETOPO/ETOPO1_Ice_g_gmt4_cropEU.nc",
-        "QGIS_DIR": f"{base_input_dir}/META/QGIS",
-
-        "CPUS_PC": "1",
-        "NTASKS_IN_BATCH": "2",
-        "CPUS_HPC": "1",
-        "MEMORY": "16gb",
-        "WALLTIME": "01:00:00",
-        "PBS_COMPETE_MAX": "10",
-
-        "MAP_STYLE": "Default",
-        "USE_QGIS": "false",
-        "IMAGE_QUALITY": "Publish",
-        "SHOW_FIGURE": "false",
-
-        "MULTIFILTER_TYPE": "butterworth",
-        "BANDWIDTH_ALPHA": 50.0,
-        "BANDWIDTH_OCTAVE": 4,
-        "ANCHOR_HARMONISATION": "true",
-        "CROSSVALIDATION": "true",
-
-        "MAXLAG": 720,
-        "SNRCUT": 1.0,
-        "HARMO_COEFT": 1.1,
-        "HARMO_SNRCUT": 3.0,
-        "HARMO_MAXDIFFZR": 0.05,
-        "HARMO_RANGE_COEFT": "0.9,1.25",
-
-        "VMIN_PICK": 1.5,
-        "VMAX_PICK": 6.0,
-        "VMIN_GRID": 1.0,
-        "VMAX_GRID": 8.0,
-        "VMIN_TAP": 1.8,
-        "VMAX_TAP": 4.6,
-    }
-
-    cfg = {}
-    cfg["package_name"] = os.getenv("PACKAGE_NAME", defaults["PACKAGE_NAME"])
-    cfg["package_tag"] = os.getenv("PACKAGE_TAG", defaults["PACKAGE_TAG"])
-
-    cfg["baked_batch"] = BAKED_BATCH
-    cfg["baked_ntasks"] = BAKED_NTASKS
-    cfg["project_dir"] = str(project_dir)
-    cfg["batch_dir"] = str(batch_dir)
-
-    cfg["submit_mode"] = os.getenv("SUBMIT_MODE", defaults["SUBMIT_MODE"])
-    cfg["pc_execution"] = os.getenv("PC_EXECUTION", defaults["PC_EXECUTION"])
-    cfg["input_dir"] = os.getenv("INPUT_DIR", defaults["INPUT_DIR"])
-    cfg["task_list"] = selected_task_list
-    cfg["output_dir"] = defaults["OUTPUT_DIR"]
-    cfg["output_dir_real"] = defaults["OUTPUT_DIR_REAL"]
-
-    cfg["stations_path"] = os.getenv("STATIONS_PATH", defaults["STATIONS_PATH"])
-    cfg["mseed_path"] = os.getenv("MSEED_PATH", defaults["MSEED_PATH"])
-    cfg["etopo_nc"] = os.getenv("ETOPO_NC", defaults["ETOPO_NC"])
-    cfg["qgis_dir"] = os.getenv("QGIS_DIR", defaults["QGIS_DIR"])
-
-    cfg["cpus_pc"] = os.getenv("CPUS_PC", defaults["CPUS_PC"])
-    cfg["ntasks_in_batch"] = int(os.getenv("NTASKS_IN_BATCH", defaults["NTASKS_IN_BATCH"]))
-    cfg["cpus_hpc"] = int(os.getenv("CPUS_HPC", defaults["CPUS_HPC"]))
-    cfg["memory"] = os.getenv("MEMORY", defaults["MEMORY"])
-    cfg["walltime"] = os.getenv("WALLTIME", defaults["WALLTIME"])
-    cfg["pbs_compete_max"] = int(os.getenv("PBS_COMPETE_MAX", defaults["PBS_COMPETE_MAX"]))
-
-    cfg["map_style"] = os.getenv("MAP_STYLE", defaults["MAP_STYLE"])
-    cfg["use_qgis"] = (os.getenv("USE_QGIS", defaults["USE_QGIS"]).lower() == "true")
-    cfg["image_quality"] = os.getenv("IMAGE_QUALITY", defaults["IMAGE_QUALITY"])
-    cfg["show_figure"] = os.getenv("SHOW_FIGURE", defaults["SHOW_FIGURE"]).lower() == "true"
-    cfg["multifilter_type"] = os.getenv("MULTIFILTER_TYPE", defaults["MULTIFILTER_TYPE"]).lower()
-    cfg["bandwidth_alpha"] = float(os.getenv("BANDWIDTH_ALPHA", defaults["BANDWIDTH_ALPHA"]))
-    cfg["bandwidth_octave"] = int(os.getenv("BANDWIDTH_OCTAVE", defaults["BANDWIDTH_OCTAVE"]))
-    cfg["anchor_harmonisation"] = os.getenv("ANCHOR_HARMONISATION", defaults["ANCHOR_HARMONISATION"]).lower() == "true"
-    cfg["crossvalidation"] = os.getenv("CROSSVALIDATION", defaults["CROSSVALIDATION"]).lower() == "true"
     cfg["maxlag"] = int(os.getenv("MAXLAG", defaults["MAXLAG"]))
     cfg["snrcut"] = float(os.getenv("SNRCUT", defaults["SNRCUT"]))
     cfg["harmo_coeft"] = float(os.getenv("HARMO_COEFT", defaults["HARMO_COEFT"]))
