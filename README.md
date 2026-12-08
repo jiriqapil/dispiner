@@ -1,5 +1,5 @@
 <!-- Dark mode logo -->
-![](./figures/logos/Logo_blackboard_100dpi.png)
+![](./figures/logos/Logo_whiteboard_100dpi.png)
 
 ## dispiner
 
