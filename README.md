@@ -8,7 +8,7 @@
 ---
 
 * **Codename:** ***dispiner*** (*powered by* `HALIBUT`)  
-* **Version:** `v1.0.0`
+* **Version:** `1.0.0`
 * **DOI:** `10.5281/zenodo.25690043` (v1.0.0) · concept `10.5281/zenodo.25690042`  
 * **Author:** *Jiri Kvapil*  
 * **Affiliation:** Czech Academy of Sciences, Institute of Geophysics, Czech Republic  
