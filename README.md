@@ -3,10 +3,13 @@
 
 ## dispiner
 
+[![DOI](https://zenodo.org/badge/github/1425473080.svg)](https://doi.org/10.5281/zenodo.25690042)
+
 ---
 
 * **Codename:** ***dispiner*** (*powered by* `HALIBUT`)  
-* **Version:** `v1.0.0`  
+* **Version:** `v1.0.0`
+* **DOI:** `10.5281/zenodo.25690043` (v1.0.0) · concept `10.5281/zenodo.25690042`  
 * **Author:** *Jiri Kvapil*  
 * **Affiliation:** Czech Academy of Sciences, Institute of Geophysics, Czech Republic  
 * **Compilation requirements:** Apptainer, Docker, Singularity, or Podman (for running containers); Python 3.10+ (for local development without containers).  
@@ -17,7 +20,7 @@
 * **License:** EUPL v1.2  
 
 > **Citation:**  
-> Kvapil, J. (2026). *dispiner: Containerised Multi-Component Surface-Wave Harmonisation and Dispersion Measurement Framework* (Version 1.0.0) [Computer Software]. https://github.com/jiriqapil/dispiner  
+> Kvapil, J. (2026). *dispiner: Containerised Multi-Component Surface-Wave Harmonisation and Dispersion Measurement Framework* (Version 1.0.0) [Computer Software]. Zenodo. https://doi.org/10.5281/zenodo.25690043<br>
 > (A formal software paper is currently in preparation and will update this citation upon publication).
 
 ---
